@@ -1,6 +1,7 @@
 import hrmisImg from "@/assets/HRMIS.png";
 import healthySelfImg from "@/assets/Healthyself.png";
 import videokehanImg from "@/assets/videokehan.png";
+import cogtenderImg from "@/assets/cogtender.png";
 export type ProjectStatus = "Shipped" | "Featured" | "Available" | "Live" | "Capstone Project" | "Internship Project";
 
 export interface Project {
@@ -21,6 +22,15 @@ export const projects: Project[] = [
     status: "Live",
     liveUrl: "https://videokehan.com",
     image: videokehanImg,
+    imageAlign: "top",
+  },
+  {
+    title: "CogTender",
+    desc: "CogTender is a simple, affordable CMMS (computerized maintenance management system) built for small maintenance teams. It brings work orders, preventive maintenance schedules that auto-generate work orders, QR codes on every machine for history and breakdown reporting, spare parts inventory with low-stock alerts, and downtime/MTTR/cost reports into one place—priced per team, not per user.",
+    tags: ["React", "TypeScript", "C#", "ASP.NET", "SQL"],
+    status: "Live",
+    liveUrl: "https://cogtender.com",
+    image: cogtenderImg,
     imageAlign: "top",
   },
   {
