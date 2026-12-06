@@ -19,15 +19,24 @@ function safeSet(key: string, value: string) {
   }
 }
 
-/** Marks this browser as the owner if the URL carries `?owner=<VITE_OWNER_KEY>`. */
-function consumeOwnerParam() {
+/** Marks this browser as the owner if the URL's `?owner=<key>` is confirmed by the server. */
+async function consumeOwnerParam(signal: AbortSignal) {
   const url = new URL(window.location.href);
   const key = url.searchParams.get("owner");
   if (key === null) return;
-  const ownerKey = import.meta.env.VITE_OWNER_KEY;
-  if (ownerKey && key === ownerKey) safeSet(OWNER_FLAG, "1");
   url.searchParams.delete("owner");
   history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  try {
+    const res = await fetch("/api/owner", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key }),
+      signal,
+    });
+    if (res.ok) safeSet(OWNER_FLAG, "1");
+  } catch {
+    // network error or aborted; leave the flag unset
+  }
 }
 
 function isExcluded() {
@@ -53,17 +62,20 @@ export function useVisitorCount() {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    consumeOwnerParam();
     const controller = new AbortController();
-    const init: RequestInit = isExcluded()
-      ? { method: "GET" }
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: getVisitorId() }),
-        };
 
-    fetch("/api/visits", { ...init, signal: controller.signal })
+    // Resolve the owner link first so the owner's own visit is never counted.
+    consumeOwnerParam(controller.signal)
+      .then(() => {
+        const init: RequestInit = isExcluded()
+          ? { method: "GET" }
+          : {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: getVisitorId() }),
+            };
+        return fetch("/api/visits", { ...init, signal: controller.signal });
+      })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { count?: unknown } | null) => {
         if (typeof data?.count === "number") setCount(data.count);
