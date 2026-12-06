@@ -57,9 +57,13 @@ function getVisitorId(): string {
   return id;
 }
 
-/** Unique-visitor count; records this visit unless the viewer is the owner. `null` while loading or on failure. */
+/**
+ * Unique-visitor count; records this visit unless the viewer is the owner.
+ * `count` is `null` while loading or on failure; `isOwner` is true on browsers flagged via the owner link.
+ */
 export function useVisitorCount() {
   const [count, setCount] = useState<number | null>(null);
+  const [isOwner, setIsOwner] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,6 +71,7 @@ export function useVisitorCount() {
     // Resolve the owner link first so the owner's own visit is never counted.
     consumeOwnerParam(controller.signal)
       .then(() => {
+        setIsOwner(safeGet(OWNER_FLAG) === "1");
         const init: RequestInit = isExcluded()
           ? { method: "GET" }
           : {
@@ -85,5 +90,5 @@ export function useVisitorCount() {
     return () => controller.abort();
   }, []);
 
-  return count;
+  return { count, isOwner };
 }
