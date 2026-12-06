@@ -1,4 +1,5 @@
-import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import { Eye, Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import { useVisitorCount } from "@/lib/useVisitorCount";
 
 const SOCIALS = [
   { href: "https://www.facebook.com/raam221027", label: "Facebook", Icon: Facebook },
@@ -8,10 +9,20 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
+  const views = useVisitorCount();
+
   return (
     <footer className="border-t border-surface-1 px-4 py-4 sm:px-6 sm:py-3">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row sm:gap-6">
-        <p className="text-sm text-fg-muted">&copy; 2026 JQ. All rights reserved.</p>
+        <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-4">
+          <p className="text-sm text-fg-muted">&copy; 2026 JQ. All rights reserved.</p>
+          {views !== null && (
+            <p className="flex items-center gap-1.5 text-sm text-fg-muted">
+              <Eye className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+              {views.toLocaleString()} profile {views === 1 ? "view" : "views"}
+            </p>
+          )}
+        </div>
         <div className="flex items-center gap-2">
           {SOCIALS.map(({ href, label, Icon }) => (
             <a
