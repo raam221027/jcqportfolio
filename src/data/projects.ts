@@ -17,7 +17,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Videokehan",
-    desc: "Videokehan is a multi-device karaoke web app that lets you create a karaoke room and invite friends to join using a QR code or room code—without requiring guests to download an app or create an account. Use a TV, laptop, tablet, or spare phone as your karaoke display while everyone joins from their own devices. Enjoy a convenient, interactive karaoke experience anytime, anywhere!",
+    desc: "Videokehan is a multi-device karaoke web app that lets you create a karaoke room and invite friends to join using a QR code or room code—without requiring guests to download an app or create an account. Use a TV, laptop, tablet, or spare phone as your karaoke display while everyone joins from their own devices, add songs to a shared queue, get scored with stars and confetti when a song ends, and pick a color theme for the whole room. It's also installable to your home screen and opens full-screen like a native app. Enjoy a convenient, interactive karaoke experience anytime, anywhere!",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Laravel", "MySQL", "TanStack Query", "Laravel Reverb", "Laravel Echo","WebSockets"],
     status: "Live",
     liveUrl: "https://videokehan.com",
