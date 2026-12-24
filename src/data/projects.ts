@@ -1,6 +1,6 @@
 import hrmisImg from "@/assets/HRMIS.png";
 import healthySelfImg from "@/assets/Healthyself.png";
-import videokehanImg from "@/assets/videokehan.png";
+import videokehanImg from "@/assets/videokehan.jpeg";
 import cogtenderImg from "@/assets/cogtender.png";
 export type ProjectStatus = "Shipped" | "Featured" | "Available" | "Live" | "Capstone Project" | "Internship Project";
 
