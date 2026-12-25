@@ -89,9 +89,7 @@ export default function ProjectsPage() {
         {projects.map((p) => (
           <article
             key={p.title}
-            className={`group relative rounded-xl border border-surface-2 bg-bg-elevated p-5 shadow-md transition-all duration-200 ease-out-quart hover:-translate-y-0.5 hover:border-brand-cyan/50 ${
-              p.status === "Live" && p.liveUrl ? "cursor-pointer" : ""
-            }`}
+            className="group rounded-xl border border-surface-2 bg-bg-elevated p-5 shadow-md transition-all duration-200 ease-out-quart hover:-translate-y-0.5 hover:border-brand-cyan/50"
           >
             {p.image ? (
               <button
@@ -100,7 +98,7 @@ export default function ProjectsPage() {
                   setLightbox({ src: p.image!, alt: `${p.title} screenshot` })
                 }
                 aria-label={`View ${p.title} screenshot in full size`}
-                className="relative z-10 mb-4 flex aspect-[22/21] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-surface-2 bg-gradient-to-br from-bg-deep to-brand-cyan400/10 transition-opacity hover:opacity-90"
+                className="mb-4 flex aspect-[22/21] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-surface-2 bg-gradient-to-br from-bg-deep to-brand-cyan400/10 transition-opacity hover:opacity-90"
               >
                 <img
                   src={p.image}
@@ -117,29 +115,33 @@ export default function ProjectsPage() {
               </div>
             )}
             <div className="mb-2 flex items-center justify-between gap-2">
-              <h3 className="text-lg font-semibold">
-                {p.status === "Live" && p.liveUrl ? (
+              <h3 className="text-lg font-semibold">{p.title}</h3>
+              {(() => {
+                const pill = (
+                  <Pill variant={VARIANT_FOR[p.status]}>
+                    {p.status === "Live" && (
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+                      </span>
+                    )}
+                    {p.status}
+                  </Pill>
+                );
+                return p.status === "Live" && p.liveUrl ? (
                   <a
                     href={p.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="after:absolute after:inset-0 after:content-[''] hover:text-brand-cyan400"
+                    aria-label={`Open ${p.title} live site`}
+                    className="cursor-pointer transition-opacity hover:opacity-80"
                   >
-                    {p.title}
+                    {pill}
                   </a>
                 ) : (
-                  p.title
-                )}
-              </h3>
-              <Pill variant={VARIANT_FOR[p.status]}>
-                {p.status === "Live" && (
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-                  </span>
-                )}
-                {p.status}
-              </Pill>
+                  pill
+                );
+              })()}
             </div>
             <p className="mb-3.5 text-sm leading-relaxed text-fg-muted">{p.desc}</p>
             <div className="flex flex-wrap gap-1.5">
